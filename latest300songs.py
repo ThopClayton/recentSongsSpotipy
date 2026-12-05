@@ -15,8 +15,8 @@ offset = sp.playlist_tracks(myCreds.mainPlaylist, fields="total")['total'] - 300
 # delete all current songs in last300playlist 
 for i in range(3):
     results = [x['item'] for x in sp.playlist_items(myCreds.mainPlaylist, limit=100, offset=i*100+offset)['items'] if x['item'] is not None]
-    #if len(results) > 0:
-    sp.playlist_remove_all_occurrences_of_items(myCreds.last300playlist, [item['id'] for item in results])
+    if len(results) > 0:
+        sp.playlist_remove_all_occurrences_of_items(myCreds.last300playlist, [item['id'] for item in results])
 
 # add the latest 300 to it
 for i in range(3):
