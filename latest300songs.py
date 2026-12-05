@@ -10,14 +10,15 @@ sp = spotipy.Spotify(auth_manager=spotipy.oauth2.SpotifyOAuth(client_id=myCreds.
                                                       "playlist-modify-public"]))
 
 
+offset = sp.playlist_tracks(myCreds.moosicMegamix, fields="total")['total'] - 300 # spotipy doesn't have negative offsets, so we do this.
+
 # delete all current songs in last300 playlist
 for i in range(3):
-    results = [x['item'] for x in sp.playlist_items(myCreds.moosicMegamix, limit=100, offset=i*100)['items'] if x['item'] is not None]
+    results = [x['item'] for x in sp.playlist_items(myCreds.moosicMegamix, limit=100, offset=i*100+offset)['items'] if x['item'] is not None]
     #if len(results) > 0:
     sp.playlist_remove_all_occurrences_of_items(myCreds.last300, [item['id'] for item in results])
 
 # add the latest 300 to it
-offset = sp.playlist_tracks(myCreds.moosicMegamix, fields="total")['total'] - 300 # spotipy doesn't have negative offsets, so we do this.
 for i in range(3):
     results = [x['item'] for x in sp.playlist_items(myCreds.moosicMegamix, limit=100, offset=i*100+offset)['items'] if x['item'] is not None]
     sp.playlist_add_items(myCreds.last300, [item['id'] for item in results])
